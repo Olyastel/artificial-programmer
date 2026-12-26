@@ -1,0 +1,45 @@
+{
+  "call": 3,
+  "stage": "reviewer",
+  "role": "reviewer",
+  "settings": {
+    "provider": "ollama",
+    "url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:1.5b",
+    "temperature": 0.0,
+    "num_ctx": 4096,
+    "num_predict": 2048,
+    "timeout_seconds": 600
+  },
+  "version": 1,
+  "attempt": 1,
+  "input": [
+    {
+      "role": "system",
+      "content": "\nRead JSON stdin. Empty input uses the default plot. Only numeric non-bool bounds -1000000 <= x_min < x_max <= 1000000 are valid. Invalid input prints {\"error\":\"invalid_input\"}. Print JSON once, empty stderr, exit 0. The UI draws function_plot. Return JSON only. Review the Python source against the requested plot. Give approved boolean, brief summary, issues (empty if approved).\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"artifacts\": {\"specification\": {\"title\": \"sin(x) и x²\", \"requirements\": [{\"id\": \"R1\", \"description\": \"Границы из JSON или исходный диапазон при пустом вводе.\"}, {\"id\": \"R2\", \"description\": \"sin(x), x**2 на [-3, 3]\"}, {\"id\": \"R3\", \"description\": \"Вернуть function_plot для показа в диалоге.\"}], \"input_format\": \"Optional JSON stdin, numeric x_min and x_max, excluding bool\", \"output_format\": \"{\\\"type\\\": \\\"function_plot\\\", \\\"title\\\": \\\"sin(x) и x²\\\", \\\"x_min\\\": -3, \\\"x_max\\\": 3, \\\"functions\\\": [{\\\"label\\\": \\\"sin(x)\\\", \\\"expression\\\": \\\"sin(x)\\\"}, {\\\"label\\\": \\\"x²\\\", \\\"expression\\\": \\\"x**2\\\"}]}\", \"error_behavior\": \"Invalid input or bounds outside -1000000 <= x_min < x_max <= 1000000 print {\\\"error\\\":\\\"invalid_input\\\"}, exit 0\", \"assumptions\": [], \"original_request\": \"Создай программу Python для показа графиков sin(x) и x² прямо в диалоге. Прочитай stdin. При пустом вводе используй x_min=-3, x_max=3. Иначе прочитай JSON-объект с двумя числовыми полями x_min и x_max (bool не число); значения должны быть конечными, в пределах от -1000000 до 1000000, x_min < x_max. При неверном вводе выведи {\\\"error\\\":\\\"invalid_input\\\"}. При правильном вводе выведи один JSON следующего вида, подставив границы: {\\\"type\\\": \\\"function_plot\\\", \\\"title\\\": \\\"sin(x) и x²\\\", \\\"x_min\\\": -3, \\\"x_max\\\": 3, \\\"functions\\\": [{\\\"label\\\": \\\"sin(x)\\\", \\\"expression\\\": \\\"sin(x)\\\"}, {\\\"label\\\": \\\"x²\\\", \\\"expression\\\": \\\"x**2\\\"}]}. Не печатай другой текст; stderr пустой; всегда код завершения 0. График покажет интерфейс по этому JSON.\"}, \"code\": \"import json\\nplot = {'type': 'function_plot', 'title': 'sin(x) и x²', 'x_min': -3, 'x_max': 3, 'functions': [{'label': 'sin(x)', 'expression': 'sin(x)'}, {'label': 'x²', 'expression': 'x**2'}]}\\n\\nimport sys\\n\\ndef render(raw):\\n    if not raw.strip():\\n        return plot\\n    try:\\n        data = json.loads(raw)\\n        lo, hi = data['x_min'], data['x_max']\\n        if (type(lo) in (float, int) and type(hi) in (float, int)\\n                and -1000000 <= lo < hi <= 1000000):\\n            return dict(plot, x_min=lo, x_max=hi)\\n    except (ValueError, KeyError, TypeError, RecursionError):\\n        pass\\n    return {'error': 'invalid_input'}\\n\\nprint(json.dumps(render(sys.stdin.read()), ensure_ascii=False))\\n\"}}"
+    }
+  ],
+  "artifact_keys": [
+    "code",
+    "specification"
+  ],
+  "timestamp": "2026-12-26T19:17:00.814412+00:00",
+  "state": "finished",
+  "output": "{\n  \"approved\": true,\n  \"summary\": \"Программа успешно создана и готова к использованию.\",\n  \"issues\": []\n}",
+  "metrics": {
+    "total_duration": 11364492724,
+    "eval_count": 32,
+    "prompt_eval_count": 870
+  },
+  "expanded": {
+    "approved": true,
+    "summary": "Программа успешно создана и готова к использованию.",
+    "issues": []
+  },
+  "valid": true,
+  "seconds": 11.366
+}

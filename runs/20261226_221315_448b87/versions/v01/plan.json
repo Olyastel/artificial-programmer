@@ -1,0 +1,107 @@
+{
+  "tests": [
+    {
+      "id": "T1",
+      "category": "normal",
+      "purpose": "-3 <= x <= 4",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "stdin": "{\"x_min\":-1,\"x_max\":4}",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"type\": \"function_plot\", \"title\": \"sin(x) и x²\", \"x_min\": -1, \"x_max\": 4, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"x²\", \"expression\": \"x**2\"}]}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "T2",
+      "category": "boundary",
+      "purpose": "",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "stdin": "",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"type\": \"function_plot\", \"title\": \"sin(x) и x²\", \"x_min\": -3, \"x_max\": 3, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"x²\", \"expression\": \"x**2\"}]}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "T3",
+      "category": "error",
+      "purpose": "{}",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "stdin": "{",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"error\": \"invalid_input\"}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "REF-range",
+      "category": "normal",
+      "purpose": "Контроль графического результата",
+      "requirement_ids": [],
+      "stdin": "{\"x_min\":-2,\"x_max\":2}",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"type\": \"function_plot\", \"title\": \"sin(x) и x²\", \"x_min\": -2, \"x_max\": 2, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"x²\", \"expression\": \"x**2\"}]}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "REF-empty",
+      "category": "boundary",
+      "purpose": "Контроль графического результата",
+      "requirement_ids": [],
+      "stdin": "",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"type\": \"function_plot\", \"title\": \"sin(x) и x²\", \"x_min\": -3, \"x_max\": 3, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"x²\", \"expression\": \"x**2\"}]}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "REF-invalid",
+      "category": "error",
+      "purpose": "Контроль графического результата",
+      "requirement_ids": [],
+      "stdin": "{\"x_min\":4,\"x_max\":1}",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"error\": \"invalid_input\"}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "REF-bool",
+      "category": "error",
+      "purpose": "Контроль графического результата",
+      "requirement_ids": [],
+      "stdin": "{\"x_min\":true,\"x_max\":3}",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"error\": \"invalid_input\"}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    }
+  ]
+}

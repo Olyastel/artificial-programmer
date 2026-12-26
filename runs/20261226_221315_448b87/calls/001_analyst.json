@@ -1,0 +1,60 @@
+{
+  "call": 1,
+  "stage": "analyst",
+  "role": "analyst",
+  "settings": {
+    "provider": "ollama",
+    "url": "http://127.0.0.1:11434",
+    "model": "phi3:latest",
+    "temperature": 0.0,
+    "num_ctx": 4096,
+    "num_predict": 2048,
+    "timeout_seconds": 600
+  },
+  "version": 0,
+  "attempt": 1,
+  "input": [
+    {
+      "role": "system",
+      "content": "\nRead JSON stdin. Empty input uses the default plot. Only numeric non-bool bounds -1000000 <= x_min < x_max <= 1000000 are valid. Invalid input prints {\"error\":\"invalid_input\"}. Print JSON once, empty stderr, exit 0. The UI draws function_plot. Return JSON only. Extract formulas in order from the request. Use Python syntax without math. prefix. Ordered formula slots: {'y1': 'sin(x)', 'y2': 'x**2'}\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"artifacts\": {\"request\": \"Создай программу Python для показа графиков sin(x) и x² прямо в диалоге. Прочитай stdin. При пустом вводе используй x_min=-3, x_max=3. Иначе прочитай JSON-объект с двумя числовыми полями x_min и x_max (bool не число); значения должны быть конечными, в пределах от -1000000 до 1000000, x_min < x_max. При неверном вводе выведи {\\\"error\\\":\\\"invalid_input\\\"}. При правильном вводе выведи один JSON следующего вида, подставив границы: {\\\"type\\\": \\\"function_plot\\\", \\\"title\\\": \\\"sin(x) и x²\\\", \\\"x_min\\\": -3, \\\"x_max\\\": 3, \\\"functions\\\": [{\\\"label\\\": \\\"sin(x)\\\", \\\"expression\\\": \\\"sin(x)\\\"}, {\\\"label\\\": \\\"x²\\\", \\\"expression\\\": \\\"x**2\\\"}]}. Не печатай другой текст; stderr пустой; всегда код завершения 0. График покажет интерфейс по этому JSON.\"}}"
+    }
+  ],
+  "artifact_keys": [
+    "request"
+  ],
+  "timestamp": "2026-12-26T19:13:15.294927+00:00",
+  "state": "finished",
+  "output": "{\"y1\": \"sin(x)\", \"y2\": \"x**2\"}\n",
+  "metrics": {
+    "total_duration": 7948963073,
+    "eval_count": 20,
+    "prompt_eval_count": 437
+  },
+  "expanded": {
+    "title": "sin(x) и x²",
+    "requirements": [
+      {
+        "id": "R1",
+        "description": "Границы из JSON или исходный диапазон при пустом вводе."
+      },
+      {
+        "id": "R2",
+        "description": "sin(x), x**2 на [-3, 3]"
+      },
+      {
+        "id": "R3",
+        "description": "Вернуть function_plot для показа в диалоге."
+      }
+    ],
+    "input_format": "Optional JSON stdin, numeric x_min and x_max, excluding bool",
+    "output_format": "{\"type\": \"function_plot\", \"title\": \"sin(x) и x²\", \"x_min\": -3, \"x_max\": 3, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"x**2\", \"expression\": \"x**2\"}]}",
+    "error_behavior": "Invalid input or bounds outside -1000000 <= x_min < x_max <= 1000000 print {\"error\":\"invalid_input\"}, exit 0",
+    "assumptions": []
+  },
+  "valid": true,
+  "seconds": 7.953
+}

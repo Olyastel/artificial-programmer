@@ -1,0 +1,89 @@
+[
+  {
+    "id": "T1",
+    "passed": true,
+    "stdout": "{\"type\": \"function_plot\", \"title\": \"Сравнение функций\", \"x_min\": -6.0, \"x_max\": 6.0, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"cos(x)\", \"expression\": \"cos(x)\"}, {\"label\": \"x/2\", \"expression\": \"x/2\"}]}\n",
+    "stderr": "",
+    "exit_code": 0,
+    "timeout": false,
+    "cancelled": false,
+    "output_truncated": false,
+    "seconds": 0.032,
+    "input": {
+      "id": "T1",
+      "category": "normal",
+      "purpose": "",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "stdin": "",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"type\": \"function_plot\", \"title\": \"Сравнение функций\", \"x_min\": -6.0, \"x_max\": 6.0, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"cos(x)\", \"expression\": \"cos(x)\"}, {\"label\": \"x/2\", \"expression\": \"x/2\"}]}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    "code_sha256": "94bc60bdacfff9b6cb6661d3c582769ffae6181768e422590b470dd5deb4d26a"
+  },
+  {
+    "id": "T2",
+    "passed": true,
+    "stdout": "{\"type\": \"function_plot\", \"title\": \"Сравнение функций\", \"x_min\": -6.0, \"x_max\": 6.0, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"cos(x)\", \"expression\": \"cos(x)\"}, {\"label\": \"x/2\", \"expression\": \"x/2\"}]}\n",
+    "stderr": "",
+    "exit_code": 0,
+    "timeout": false,
+    "cancelled": false,
+    "output_truncated": false,
+    "seconds": 0.031,
+    "input": {
+      "id": "T2",
+      "category": "boundary",
+      "purpose": "\n",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "stdin": "\n",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"type\": \"function_plot\", \"title\": \"Сравнение функций\", \"x_min\": -6.0, \"x_max\": 6.0, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"cos(x)\", \"expression\": \"cos(x)\"}, {\"label\": \"x/2\", \"expression\": \"x/2\"}]}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    "code_sha256": "94bc60bdacfff9b6cb6661d3c582769ffae6181768e422590b470dd5deb4d26a"
+  },
+  {
+    "id": "T3",
+    "passed": true,
+    "stdout": "{\"type\": \"function_plot\", \"title\": \"Сравнение функций\", \"x_min\": -6.0, \"x_max\": 6.0, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"cos(x)\", \"expression\": \"cos(x)\"}, {\"label\": \"x/2\", \"expression\": \"x/2\"}]}\n",
+    "stderr": "",
+    "exit_code": 0,
+    "timeout": false,
+    "cancelled": false,
+    "output_truncated": false,
+    "seconds": 0.031,
+    "input": {
+      "id": "T3",
+      "category": "error",
+      "purpose": "junk",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "stdin": "invalid input",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"type\": \"function_plot\", \"title\": \"Сравнение функций\", \"x_min\": -6.0, \"x_max\": 6.0, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"cos(x)\", \"expression\": \"cos(x)\"}, {\"label\": \"x/2\", \"expression\": \"x/2\"}]}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    "code_sha256": "94bc60bdacfff9b6cb6661d3c582769ffae6181768e422590b470dd5deb4d26a"
+  }
+]

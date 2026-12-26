@@ -1,0 +1,71 @@
+{
+  "title": "CSV: показания датчиков",
+  "request": "Напиши консольную программу Python 3, читающую CSV из стандартного ввода. Первая строка — заголовок date,sensor,value. Группируй корректные записи по паре (date,sensor). Для каждой группы вычисли min, max, mean. date — непустая строка (без проверки календаря), sensor — непустая строка, value — конечное число float; пробелы по краям полей игнорируй. Строки с неверным количеством полей, пустыми date/sensor, нечисловыми value, NaN или Infinity пропускай и считай. Пустые строки игнорируй и не считай ошибками. Выведи ровно один JSON-объект: {\"groups\":[{\"date\":\"...\",\"sensor\":\"...\",\"min\":18.0,\"max\":22.0,\"mean\":20.0}],\"skipped\":1}. Список groups отсортируй по date, затем sensor. Если ввод пуст или содержит только заголовок, выведи {\"groups\":[],\"skipped\":0}. Ошибки в строках не должны прерывать программу; stderr пустой, код завершения 0. Пример: строки 2026-01-01,A,18; 2026-01-01,A,ошибка; 2026-01-01,A,22 (каждая с новой строки после заголовка) дают одну группу с min=18, max=22, mean=20 и skipped=1.",
+  "reference_tests": [
+    {
+      "id": "REF-normal",
+      "category": "normal",
+      "purpose": "Независимая контрольная проверка из демонстрационного задания",
+      "requirement_ids": [],
+      "stdin": "date,sensor,value\n2026-01-01,A,18\n2026-01-01,A,ошибка\n2026-01-01,A,22\n",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"groups\": [{\"date\": \"2026-01-01\", \"sensor\": \"A\", \"min\": 18.0, \"max\": 22.0, \"mean\": 20.0}], \"skipped\": 1}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "REF-empty",
+      "category": "boundary",
+      "purpose": "Независимая контрольная проверка из демонстрационного задания",
+      "requirement_ids": [],
+      "stdin": "",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"groups\": [], \"skipped\": 0}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "REF-header",
+      "category": "boundary",
+      "purpose": "Независимая контрольная проверка из демонстрационного задания",
+      "requirement_ids": [],
+      "stdin": "date,sensor,value\n",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"groups\": [], \"skipped\": 0}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "REF-invalid",
+      "category": "error",
+      "purpose": "Независимая контрольная проверка из демонстрационного задания",
+      "requirement_ids": [],
+      "stdin": "date,sensor,value\nx,A,nan\nx,A,inf\nx,,3\nx,A,1,2\n\nx,A,5\n",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"groups\": [{\"date\": \"x\", \"sensor\": \"A\", \"min\": 5.0, \"max\": 5.0, \"mean\": 5.0}], \"skipped\": 4}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "REF-groups",
+      "category": "normal",
+      "purpose": "Независимая контрольная проверка из демонстрационного задания",
+      "requirement_ids": [],
+      "stdin": "date,sensor,value\n  b , Z , -2 \na,A,10\nb,Z,0\na,B,4\n",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"groups\": [{\"date\": \"a\", \"sensor\": \"A\", \"min\": 10, \"max\": 10, \"mean\": 10}, {\"date\": \"a\", \"sensor\": \"B\", \"min\": 4, \"max\": 4, \"mean\": 4}, {\"date\": \"b\", \"sensor\": \"Z\", \"min\": -2, \"max\": 0, \"mean\": -1}], \"skipped\": 0}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    }
+  ]
+}

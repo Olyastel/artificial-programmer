@@ -1,0 +1,33 @@
+test_bounded_power (test_plots.PlotTests.test_bounded_power) ... ok
+test_code_formats (test_plots.PlotTests.test_code_formats) ... ok
+test_curves (test_plots.PlotTests.test_curves) ... ok
+test_domain_gap (test_plots.PlotTests.test_domain_gap) ... ok
+test_fixed_request (test_plots.PlotTests.test_fixed_request) ... ok
+test_non_plot (test_plots.PlotTests.test_non_plot) ... ok
+test_range_program (test_plots.PlotTests.test_range_program) ... ok
+test_reject_bounds (test_plots.PlotTests.test_reject_bounds) ... ok
+test_reject_executable_expressions (test_plots.PlotTests.test_reject_executable_expressions) ... ok
+test_short_request (test_plots.PlotTests.test_short_request) ... ok
+test_empty_plan_rejected (test_system.ContractTests.test_empty_plan_rejected) ... ok
+test_fixture_paths (test_system.ContractTests.test_fixture_paths) ... ok
+test_json_types_do_not_confuse_boolean_and_number (test_system.ContractTests.test_json_types_do_not_confuse_boolean_and_number) ... ok
+test_requirements_coverage (test_system.ContractTests.test_requirements_coverage) ... ok
+test_string_boolean_rejected (test_system.ContractTests.test_string_boolean_rejected) ... ok
+test_environment_and_home_are_hidden (test_system.IsolationTests.test_environment_and_home_are_hidden) ... ok
+test_missing_isolation_fails_closed (test_system.IsolationTests.test_missing_isolation_fails_closed) ... ok
+test_network_is_isolated (test_system.IsolationTests.test_network_is_isolated) ... ok
+test_readonly_fixture (test_system.IsolationTests.test_readonly_fixture) ... ok
+test_real_execution (test_system.IsolationTests.test_real_execution) ... ok
+test_stderr_and_exit_count (test_system.IsolationTests.test_stderr_and_exit_count) ... ok
+test_timeout (test_system.IsolationTests.test_timeout) ... ok
+test_cancelled_run_has_report_and_no_accepted_code (test_system.WorkflowTests.test_cancelled_run_has_report_and_no_accepted_code) ... ok
+test_contract_retry_gets_own_previous_answer (test_system.WorkflowTests.test_contract_retry_gets_own_previous_answer) ... ok
+test_failed_tests_override_false_model_approval (test_system.WorkflowTests.test_failed_tests_override_false_model_approval) ... ok
+test_invalid_json_contract_stops_honestly (test_system.WorkflowTests.test_invalid_json_contract_stops_honestly) ... ok
+test_iteration_limit_never_exports_draft (test_system.WorkflowTests.test_iteration_limit_never_exports_draft) ... ok
+test_reviewer_repair_then_accept (test_system.WorkflowTests.test_reviewer_repair_then_accept) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 3.098s
+
+OK

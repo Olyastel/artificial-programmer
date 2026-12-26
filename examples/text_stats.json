@@ -1,0 +1,58 @@
+{
+  "title": "Текст: статистика целых чисел",
+  "request": "Напиши консольную программу Python 3. Прочитай весь стандартный ввод как текст. Разбей его методом str.split() на токены по любым пробельным символам. Каждый токен преобразуй в десятичное целое функцией int(token, 10); если возникает ValueError, считай токен ошибочным и пропусти его. Выведи один JSON-объект с полями count (количество корректных целых), sum (их сумма), min (минимум), max (максимум), invalid (количество ошибочных токенов). Если корректных целых нет, count=0, sum=0, min=null, max=null. Пустой ввод даёт также invalid=0. Повторения учитывай, отрицательные числа и 0 разрешены. Никаких приглашений ввода и другого текста; stderr пустой, код завершения 0. Пример: ввод \"3 -2 abc 3\" даёт {\"count\":3,\"sum\":4,\"min\":-2,\"max\":3,\"invalid\":1}.",
+  "reference_tests": [
+    {
+      "id": "REF-normal",
+      "category": "normal",
+      "purpose": "Независимая контрольная проверка из демонстрационного задания",
+      "requirement_ids": [],
+      "stdin": "3 -2 abc 3",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"count\": 3, \"sum\": 4, \"min\": -2, \"max\": 3, \"invalid\": 1}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "REF-empty",
+      "category": "boundary",
+      "purpose": "Независимая контрольная проверка из демонстрационного задания",
+      "requirement_ids": [],
+      "stdin": "",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"count\": 0, \"sum\": 0, \"min\": null, \"max\": null, \"invalid\": 0}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "REF-invalid",
+      "category": "error",
+      "purpose": "Независимая контрольная проверка из демонстрационного задания",
+      "requirement_ids": [],
+      "stdin": "x 1.5 --2",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"count\": 0, \"sum\": 0, \"min\": null, \"max\": null, \"invalid\": 3}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "REF-zero",
+      "category": "boundary",
+      "purpose": "Независимая контрольная проверка из демонстрационного задания",
+      "requirement_ids": [],
+      "stdin": "0 0 +2\n-2",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"count\": 4, \"sum\": 0, \"min\": -2, \"max\": 2, \"invalid\": 0}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    }
+  ]
+}

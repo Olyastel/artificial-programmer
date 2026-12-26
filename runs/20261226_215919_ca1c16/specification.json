@@ -1,0 +1,24 @@
+{
+  "title": "Сравнение функций",
+  "requirements": [
+    {
+      "id": "R1",
+      "description": "Ввод не требуется. Посторонний ввод игнорируется."
+    },
+    {
+      "id": "R2",
+      "description": "sin(x), cos(x), x/2 на [-6, 6]"
+    },
+    {
+      "id": "R3",
+      "description": "Вернуть function_plot для показа в диалоге."
+    }
+  ],
+  "input_format": "No input",
+  "output_format": "{\"type\": \"function_plot\", \"title\": \"Сравнение функций\", \"x_min\": -6.0, \"x_max\": 6.0, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"cos(x)\", \"expression\": \"cos(x)\"}, {\"label\": \"x/2\", \"expression\": \"x/2\"}]}",
+  "error_behavior": "Ignore stdin, exit 0, empty stderr",
+  "assumptions": [
+    "Ignore unsolicited stdin"
+  ],
+  "original_request": "Создай программу для показа графиков sin(x), cos(x) и x/2 на интервале от −6 до 6 прямо в диалоге. Используй поддерживаемый приложением формат function_plot. Ввод не требуется. Заголовок — «Сравнение функций»."
+}

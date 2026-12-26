@@ -1,0 +1,69 @@
+{
+  "roles": {
+    "analyst": {
+      "provider": "ollama",
+      "url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:1.5b",
+      "temperature": 0.0,
+      "num_ctx": 4096,
+      "num_predict": 2048,
+      "timeout_seconds": 600
+    },
+    "developer": {
+      "provider": "ollama",
+      "url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:1.5b",
+      "temperature": 0.0,
+      "num_ctx": 4096,
+      "num_predict": 2048,
+      "timeout_seconds": 600
+    },
+    "reviewer": {
+      "provider": "ollama",
+      "url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:1.5b",
+      "temperature": 0.0,
+      "num_ctx": 4096,
+      "num_predict": 2048,
+      "timeout_seconds": 600
+    },
+    "planner": {
+      "provider": "ollama",
+      "url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:1.5b",
+      "temperature": 0.0,
+      "num_ctx": 4096,
+      "num_predict": 2048,
+      "timeout_seconds": 600
+    },
+    "tester": {
+      "provider": "ollama",
+      "url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:1.5b",
+      "temperature": 0.0,
+      "num_ctx": 4096,
+      "num_predict": 2048,
+      "timeout_seconds": 600
+    },
+    "acceptor": {
+      "provider": "ollama",
+      "url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:1.5b",
+      "temperature": 0.0,
+      "num_ctx": 4096,
+      "num_predict": 2048,
+      "timeout_seconds": 600
+    }
+  },
+  "max_versions": 3,
+  "format_attempts": 2,
+  "test_timeout": 6,
+  "environment": {
+    "python": "Python 3.10+",
+    "os": "Linux",
+    "libraries": "Python standard library only",
+    "input": "stdin and optional read-only UTF-8 fixtures; command line arguments",
+    "output": "stdout; exact text or JSON specified in the request",
+    "limits": "One main.py; no network, no home, read-only /app; /tmp is temporary; 256 MiB RAM; 4 CPU seconds; 6 wall seconds per test"
+  }
+}

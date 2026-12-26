@@ -1,0 +1,1 @@
+Before execution, predict the observable outcome of the supplied code on each PMI test. Return exactly one concise prediction per test_id. Do not claim actual execution. If behavior likely differs from the expected output, say so. Predictions do not determine pass/fail; the actual runner does.

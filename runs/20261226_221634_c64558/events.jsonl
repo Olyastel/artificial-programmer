@@ -1,0 +1,26 @@
+{"time": "2026-12-26T19:16:34.940024+00:00", "stage": "preflight", "message": "Проверяю изолированный запуск Python", "version": 0}
+{"time": "2026-12-26T19:16:35.005031+00:00", "stage": "plot", "message": "График с вводом границ. Проверяю формулы и собираю программу вывода JSON.", "version": 0}
+{"time": "2026-12-26T19:16:35.005765+00:00", "stage": "analyst", "message": "Аналитик · qwen2.5:1.5b", "version": 0}
+{"time": "2026-12-26T19:16:52.471903+00:00", "stage": "reply", "message": "Аналитик: sin(x) и x²\nR1: Границы из JSON или исходный диапазон при пустом вводе.\nR2: sin(x), x**2 на [-3, 3]\nR3: Вернуть function_plot для показа в диалоге.", "version": 0}
+{"time": "2026-12-26T19:16:52.472756+00:00", "stage": "developer", "message": "Программист · qwen2.5:1.5b", "version": 1}
+{"time": "2026-12-26T19:17:00.813230+00:00", "stage": "reply", "message": "Программист: Подготовлен исходный код (19 строк).", "version": 1}
+{"time": "2026-12-26T19:17:00.815038+00:00", "stage": "reviewer", "message": "Рецензент · qwen2.5:1.5b", "version": 1}
+{"time": "2026-12-26T19:17:12.181326+00:00", "stage": "reply", "message": "Рецензент: Программа успешно создана и готова к использованию.", "version": 1}
+{"time": "2026-12-26T19:17:12.182977+00:00", "stage": "planner", "message": "Разработчик ПМИ · qwen2.5:1.5b", "version": 1}
+{"time": "2026-12-26T19:17:24.122086+00:00", "stage": "reply", "message": "Разработчик ПМИ: T1: Применить переданные границы от −1 до 4\nT2: Использовать исходные границы при пустом вводе\nT3: Обработать повреждённый JSON", "version": 1}
+{"time": "2026-12-26T19:17:24.122928+00:00", "stage": "tester_predict", "message": "Испытатель · qwen2.5:1.5b", "version": 1}
+{"time": "2026-12-26T19:17:47.034198+00:00", "stage": "reply", "message": "Испытатель: T1: Сообщение invalid_input\nT2: Сообщение invalid_input\nT3: Сообщение invalid_input\nREF-range: Сообщение invalid_input\nREF-empty: Сообщение invalid_input\nREF-invalid: Сообщение invalid_input\nREF-bool: Сообщение invalid_input", "version": 1}
+{"time": "2026-12-26T19:17:47.034662+00:00", "stage": "execution", "message": "Запускаю 7 испытаний в изоляции", "version": 1}
+{"time": "2026-12-26T19:17:47.067816+00:00", "stage": "test", "message": "Пройден: T1", "version": 1}
+{"time": "2026-12-26T19:17:47.100569+00:00", "stage": "test", "message": "Пройден: T2", "version": 1}
+{"time": "2026-12-26T19:17:47.131976+00:00", "stage": "test", "message": "Пройден: T3", "version": 1}
+{"time": "2026-12-26T19:17:47.195176+00:00", "stage": "test", "message": "Пройден: REF-range", "version": 1}
+{"time": "2026-12-26T19:17:47.260090+00:00", "stage": "test", "message": "Пройден: REF-empty", "version": 1}
+{"time": "2026-12-26T19:17:47.322729+00:00", "stage": "test", "message": "Пройден: REF-invalid", "version": 1}
+{"time": "2026-12-26T19:17:47.384700+00:00", "stage": "test", "message": "Пройден: REF-bool", "version": 1}
+{"time": "2026-12-26T19:17:47.385183+00:00", "stage": "tester_assess", "message": "Испытатель · qwen2.5:1.5b", "version": 1}
+{"time": "2026-12-26T19:18:05.169727+00:00", "stage": "reply", "message": "Испытатель: All tests passed successfully.", "version": 1}
+{"time": "2026-12-26T19:18:05.170357+00:00", "stage": "acceptor", "message": "Приёмщик · qwen2.5:1.5b", "version": 1}
+{"time": "2026-12-26T19:18:25.659902+00:00", "stage": "reply", "message": "Приёмщик: Программа успешно прошла все тесты и проверки.", "version": 1}
+{"time": "2026-12-26T19:18:25.660582+00:00", "stage": "accepted", "message": "Программа принята. Код и протокол сохранены.", "version": 1, "sha256": "9e9e8150f63aba07aba871ab20756f77291bf322ae60779a4cb7b948e389737d"}
+{"time": "2026-12-26T19:18:25.660765+00:00", "stage": "finished", "message": "Работа завершена: accepted", "version": 1, "result": {"status": "accepted", "reason": "Программа успешно прошла все тесты и проверки.", "versions": 1, "calls": 7, "folder": "/home/Olya/Documents/Codex/2026-12-26/31-48-1-2-3-4/outputs/ai_programmer_mvp/runs/20261226_221634_c64558", "demo_fault": false, "tests_in_last_execution": 7, "tests_passed_in_last_execution": 7, "accepted_code": "/home/Olya/Documents/Codex/2026-12-26/31-48-1-2-3-4/outputs/ai_programmer_mvp/runs/20261226_221634_c64558/accepted/main.py"}}

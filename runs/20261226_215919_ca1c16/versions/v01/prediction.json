@@ -1,0 +1,16 @@
+{
+  "predictions": [
+    {
+      "test_id": "T1",
+      "predicted_outcome": "Простой запрос"
+    },
+    {
+      "test_id": "T2",
+      "predicted_outcome": "Простой запрос"
+    },
+    {
+      "test_id": "T3",
+      "predicted_outcome": "Ошибка ввода"
+    }
+  ]
+}

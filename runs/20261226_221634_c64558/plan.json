@@ -1,0 +1,55 @@
+{
+  "tests": [
+    {
+      "id": "T1",
+      "category": "normal",
+      "purpose": "Применить переданные границы от −1 до 4",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "stdin": "{\"x_min\":-1,\"x_max\":4}",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"type\": \"function_plot\", \"title\": \"sin(x) и x²\", \"x_min\": -1, \"x_max\": 4, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"x²\", \"expression\": \"x**2\"}]}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "T2",
+      "category": "boundary",
+      "purpose": "Использовать исходные границы при пустом вводе",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "stdin": "",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"type\": \"function_plot\", \"title\": \"sin(x) и x²\", \"x_min\": -3, \"x_max\": 3, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"x²\", \"expression\": \"x**2\"}]}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "T3",
+      "category": "error",
+      "purpose": "Обработать повреждённый JSON",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "stdin": "{",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"error\": \"invalid_input\"}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    }
+  ]
+}

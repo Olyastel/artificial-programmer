@@ -1,0 +1,32 @@
+{
+  "predictions": [
+    {
+      "test_id": "T1",
+      "predicted_outcome": "Сообщение invalid_input"
+    },
+    {
+      "test_id": "T2",
+      "predicted_outcome": "Сообщение invalid_input"
+    },
+    {
+      "test_id": "T3",
+      "predicted_outcome": "Сообщение invalid_input"
+    },
+    {
+      "test_id": "REF-range",
+      "predicted_outcome": "Сообщение invalid_input"
+    },
+    {
+      "test_id": "REF-empty",
+      "predicted_outcome": "Сообщение invalid_input"
+    },
+    {
+      "test_id": "REF-invalid",
+      "predicted_outcome": "Сообщение invalid_input"
+    },
+    {
+      "test_id": "REF-bool",
+      "predicted_outcome": "Сообщение invalid_input"
+    }
+  ]
+}

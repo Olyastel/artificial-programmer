@@ -1,0 +1,32 @@
+{
+  "predictions": [
+    {
+      "test_id": "T1",
+      "predicted_outcome": "{\"type\": \"function_plot\", \"title\": \"sin(x) и x²\", \"x_min\": -1, \"x_max\": 4, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"x²\", \"expression\": \"x**2\"}]}"
+    },
+    {
+      "test_id": "T2",
+      "predicted_outcome": "{\"type\": \"function_plot\", \"title\": \"sin(x) и x²\", \"x_min\": -3, \"x_max\": 3, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"x²\", \"expression\": \"x**2\"}]}"
+    },
+    {
+      "test_id": "T3",
+      "predicted_outcome": "{\"error\": \"invalid_input\"}"
+    },
+    {
+      "test_id": "REF-range",
+      "predicted_outcome": "{\"type\": \"function_plot\", \"title\": \"sin(x) и x²\", \"x_min\": -2, \"x_max\": 2, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"x²\", \"expression\": \"x**2\"}]}"
+    },
+    {
+      "test_id": "REF-empty",
+      "predicted_outcome": "{\"type\": \"function_plot\", \"title\": \"sin(x) и x²\", \"x_min\": -3, \"x_max\": 3, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"x²\", \"expression\": \"x**2\"}]}"
+    },
+    {
+      "test_id": "REF-invalid",
+      "predicted_outcome": "{\"error\": \"invalid_input\"}"
+    },
+    {
+      "test_id": "REF-bool",
+      "predicted_outcome": "{\"error\": \"invalid_input\"}"
+    }
+  ]
+}

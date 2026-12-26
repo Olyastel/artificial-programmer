@@ -1,0 +1,4 @@
+Python 3, только стандартная библиотека.
+Запуск: python3 main.py
+Формат ввода: Optional JSON stdin, numeric x_min and x_max, excluding bool
+Формат вывода: {"type": "function_plot", "title": "sin(x) и x²", "x_min": -3, "x_max": 3, "functions": [{"label": "sin(x)", "expression": "sin(x)"}, {"label": "x²", "expression": "x**2"}]}

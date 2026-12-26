@@ -1,0 +1,57 @@
+{
+  "call": 5,
+  "stage": "tester_predict",
+  "role": "tester",
+  "settings": {
+    "provider": "ollama",
+    "url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:1.5b",
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 2048,
+    "timeout_seconds": 600
+  },
+  "version": 1,
+  "attempt": 1,
+  "input": [
+    {
+      "role": "system",
+      "content": "\nFixed plot. No input. Ignore any stdin. Print the same function_plot JSON once, exit 0, empty stderr. The UI draws it. Return JSON only. Predict the result for T1, T2, T3 in a few words each.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"artifacts\": {\"specification\": {\"title\": \"Сравнение функций\", \"requirements\": [{\"id\": \"R1\", \"description\": \"Ввод не требуется. Посторонний ввод игнорируется.\"}, {\"id\": \"R2\", \"description\": \"sin(x), cos(x), x/2 на [-6, 6]\"}, {\"id\": \"R3\", \"description\": \"Вернуть function_plot для показа в диалоге.\"}], \"input_format\": \"No input\", \"output_format\": \"{\\\"type\\\": \\\"function_plot\\\", \\\"title\\\": \\\"Сравнение функций\\\", \\\"x_min\\\": -6.0, \\\"x_max\\\": 6.0, \\\"functions\\\": [{\\\"label\\\": \\\"sin(x)\\\", \\\"expression\\\": \\\"sin(x)\\\"}, {\\\"label\\\": \\\"cos(x)\\\", \\\"expression\\\": \\\"cos(x)\\\"}, {\\\"label\\\": \\\"x/2\\\", \\\"expression\\\": \\\"x/2\\\"}]}\", \"error_behavior\": \"Ignore stdin, exit 0, empty stderr\", \"assumptions\": [\"Ignore unsolicited stdin\"], \"original_request\": \"Создай программу для показа графиков sin(x), cos(x) и x/2 на интервале от −6 до 6 прямо в диалоге. Используй поддерживаемый приложением формат function_plot. Ввод не требуется. Заголовок — «Сравнение функций».\"}, \"code\": \"import json\\n\\nplot = {'type': 'function_plot', 'title': 'Сравнение функций', 'x_min': -6.0, 'x_max': 6.0, 'functions': [{'label': 'sin(x)', 'expression': 'sin(x)'}, {'label': 'cos(x)', 'expression': 'cos(x)'}, {'label': 'x/2', 'expression': 'x/2'}]}\\nprint(json.dumps(plot, ensure_ascii=False))\\n\", \"plan\": {\"tests\": [{\"id\": \"T1\", \"category\": \"normal\", \"purpose\": \"\", \"requirement_ids\": [\"R1\", \"R2\", \"R3\"], \"stdin\": \"\", \"args\": [], \"files\": [], \"comparison\": \"json\", \"expected_stdout\": \"{\\\"type\\\": \\\"function_plot\\\", \\\"title\\\": \\\"Сравнение функций\\\", \\\"x_min\\\": -6.0, \\\"x_max\\\": 6.0, \\\"functions\\\": [{\\\"label\\\": \\\"sin(x)\\\", \\\"expression\\\": \\\"sin(x)\\\"}, {\\\"label\\\": \\\"cos(x)\\\", \\\"expression\\\": \\\"cos(x)\\\"}, {\\\"label\\\": \\\"x/2\\\", \\\"expression\\\": \\\"x/2\\\"}]}\", \"expected_stderr\": \"\", \"expected_exit\": 0}, {\"id\": \"T2\", \"category\": \"boundary\", \"purpose\": \"\\n\", \"requirement_ids\": [\"R1\", \"R2\", \"R3\"], \"stdin\": \"\\n\", \"args\": [], \"files\": [], \"comparison\": \"json\", \"expected_stdout\": \"{\\\"type\\\": \\\"function_plot\\\", \\\"title\\\": \\\"Сравнение функций\\\", \\\"x_min\\\": -6.0, \\\"x_max\\\": 6.0, \\\"functions\\\": [{\\\"label\\\": \\\"sin(x)\\\", \\\"expression\\\": \\\"sin(x)\\\"}, {\\\"label\\\": \\\"cos(x)\\\", \\\"expression\\\": \\\"cos(x)\\\"}, {\\\"label\\\": \\\"x/2\\\", \\\"expression\\\": \\\"x/2\\\"}]}\", \"expected_stderr\": \"\", \"expected_exit\": 0}, {\"id\": \"T3\", \"category\": \"error\", \"purpose\": \"junk\", \"requirement_ids\": [\"R1\", \"R2\", \"R3\"], \"stdin\": \"invalid input\", \"args\": [], \"files\": [], \"comparison\": \"json\", \"expected_stdout\": \"{\\\"type\\\": \\\"function_plot\\\", \\\"title\\\": \\\"Сравнение функций\\\", \\\"x_min\\\": -6.0, \\\"x_max\\\": 6.0, \\\"functions\\\": [{\\\"label\\\": \\\"sin(x)\\\", \\\"expression\\\": \\\"sin(x)\\\"}, {\\\"label\\\": \\\"cos(x)\\\", \\\"expression\\\": \\\"cos(x)\\\"}, {\\\"label\\\": \\\"x/2\\\", \\\"expression\\\": \\\"x/2\\\"}]}\", \"expected_stderr\": \"\", \"expected_exit\": 0}]}}}"
+    }
+  ],
+  "artifact_keys": [
+    "code",
+    "plan",
+    "specification"
+  ],
+  "timestamp": "2026-12-26T18:59:34.033402+00:00",
+  "state": "finished",
+  "output": "{\n  \"T1\": \"Простой запрос\",\n  \"T2\": \"Простой запрос\",\n  \"T3\": \"Ошибка ввода\"\n}",
+  "metrics": {
+    "total_duration": 7315278185,
+    "eval_count": 36,
+    "prompt_eval_count": 994
+  },
+  "expanded": {
+    "predictions": [
+      {
+        "test_id": "T1",
+        "predicted_outcome": "Простой запрос"
+      },
+      {
+        "test_id": "T2",
+        "predicted_outcome": "Простой запрос"
+      },
+      {
+        "test_id": "T3",
+        "predicted_outcome": "Ошибка ввода"
+      }
+    ]
+  },
+  "valid": true,
+  "seconds": 7.316
+}

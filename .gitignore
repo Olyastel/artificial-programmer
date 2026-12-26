@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.vscode/
+.DS_Store
+
+runs/*
+!runs/20261226_215919_ca1c16/
+!runs/20261226_221634_c64558/
+!runs/20261226_221315_448b87/

@@ -1,0 +1,62 @@
+{
+  "call": 1,
+  "stage": "analyst",
+  "role": "analyst",
+  "settings": {
+    "provider": "ollama",
+    "url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:1.5b",
+    "temperature": 0,
+    "num_ctx": 4096,
+    "num_predict": 2048,
+    "timeout_seconds": 600
+  },
+  "version": 0,
+  "attempt": 1,
+  "input": [
+    {
+      "role": "system",
+      "content": "\nFixed plot. No input. Ignore any stdin. Print the same function_plot JSON once, exit 0, empty stderr. The UI draws it. Return JSON only. Extract formulas in order from the request. Use Python syntax without math. prefix. Ordered formula slots: {'y1': 'sin(x)', 'y2': 'cos(x)', 'y3': 'x/2'}\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"artifacts\": {\"request\": \"Создай программу для показа графиков sin(x), cos(x) и x/2 на интервале от −6 до 6 прямо в диалоге. Используй поддерживаемый приложением формат function_plot. Ввод не требуется. Заголовок — «Сравнение функций».\"}}"
+    }
+  ],
+  "artifact_keys": [
+    "request"
+  ],
+  "timestamp": "2026-12-26T18:59:20.005262+00:00",
+  "state": "finished",
+  "output": "{\n    \"y1\": \"sin(x)\",\n    \"y2\": \"cos(x)\",\n    \"y3\": \"x/2\"\n}",
+  "metrics": {
+    "total_duration": 1872010381,
+    "eval_count": 31,
+    "prompt_eval_count": 174
+  },
+  "expanded": {
+    "title": "Сравнение функций",
+    "requirements": [
+      {
+        "id": "R1",
+        "description": "Ввод не требуется. Посторонний ввод игнорируется."
+      },
+      {
+        "id": "R2",
+        "description": "sin(x), cos(x), x/2 на [-6, 6]"
+      },
+      {
+        "id": "R3",
+        "description": "Вернуть function_plot для показа в диалоге."
+      }
+    ],
+    "input_format": "No input",
+    "output_format": "{\"type\": \"function_plot\", \"title\": \"Сравнение функций\", \"x_min\": -6.0, \"x_max\": 6.0, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"cos(x)\", \"expression\": \"cos(x)\"}, {\"label\": \"x/2\", \"expression\": \"x/2\"}]}",
+    "error_behavior": "Ignore stdin, exit 0, empty stderr",
+    "assumptions": [
+      "Ignore unsolicited stdin"
+    ]
+  },
+  "valid": true,
+  "seconds": 1.876
+}

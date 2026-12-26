@@ -1,0 +1,58 @@
+{
+  "title": "Графики функций в диалоге",
+  "request": "Создай программу Python для показа графиков sin(x) и x² прямо в диалоге. Прочитай stdin. При пустом вводе используй x_min=-3, x_max=3. Иначе прочитай JSON-объект с двумя числовыми полями x_min и x_max (bool не число); значения должны быть конечными, в пределах от -1000000 до 1000000, x_min < x_max. При неверном вводе выведи {\"error\":\"invalid_input\"}. При правильном вводе выведи один JSON следующего вида, подставив границы: {\"type\": \"function_plot\", \"title\": \"sin(x) и x²\", \"x_min\": -3, \"x_max\": 3, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"x²\", \"expression\": \"x**2\"}]}. Не печатай другой текст; stderr пустой; всегда код завершения 0. График покажет интерфейс по этому JSON.",
+  "reference_tests": [
+    {
+      "id": "REF-range",
+      "category": "normal",
+      "purpose": "Контроль графического результата",
+      "requirement_ids": [],
+      "stdin": "{\"x_min\":-2,\"x_max\":2}",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"type\": \"function_plot\", \"title\": \"sin(x) и x²\", \"x_min\": -2, \"x_max\": 2, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"x²\", \"expression\": \"x**2\"}]}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "REF-empty",
+      "category": "boundary",
+      "purpose": "Контроль графического результата",
+      "requirement_ids": [],
+      "stdin": "",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"type\": \"function_plot\", \"title\": \"sin(x) и x²\", \"x_min\": -3, \"x_max\": 3, \"functions\": [{\"label\": \"sin(x)\", \"expression\": \"sin(x)\"}, {\"label\": \"x²\", \"expression\": \"x**2\"}]}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "REF-invalid",
+      "category": "error",
+      "purpose": "Контроль графического результата",
+      "requirement_ids": [],
+      "stdin": "{\"x_min\":4,\"x_max\":1}",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"error\": \"invalid_input\"}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "id": "REF-bool",
+      "category": "error",
+      "purpose": "Контроль графического результата",
+      "requirement_ids": [],
+      "stdin": "{\"x_min\":true,\"x_max\":3}",
+      "args": [],
+      "files": [],
+      "comparison": "json",
+      "expected_stdout": "{\"error\": \"invalid_input\"}",
+      "expected_stderr": "",
+      "expected_exit": 0
+    }
+  ]
+}
